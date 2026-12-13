@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALICE BAG | Carry Confidence. Crafted for Every Journey.</title>
+  <!-- Google Fonts: Cormorant Garamond for refined headings & Plus Jakarta Sans for clean UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BRAND PALETTE
+       ========================================================================== */
+    :root {
+      --espresso: #3B2820;
+      --espresso-dark: #291B15;
+      --terracotta: #C86D51;
+      --terracotta-hover: #B25B40;
+      --soft-gold: #D4AF37;
+      --warm-cream: #FAF7F2;
+      --cream-dark: #F0EAE1;
+      --charcoal: #222222;
+      --muted-text: #5C524D;
+      --white: #FFFFFF;
+      --border-subtle: rgba(59, 40, 32, 0.12);
+      --shadow-sm: 0 4px 12px rgba(59, 40, 32, 0.06);
+      --shadow-md: 0 12px 28px rgba(59, 40, 32, 0.10);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--warm-cream);
+      color: var(--charcoal);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      color: var(--espresso);
+      line-height: 1.15;
+      font-weight: 700;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ==========================================================================
+       3. ANNOUNCEMENT BAR & HEADER (CSS-ONLY MOBILE HAMBURGER)
+       ========================================================================== */
+    .announcement-bar {
+      background-color: var(--espresso);
+      color: var(--warm-cream);
+      text-align: center;
+      font-size: 0.8125rem;
+      letter-spacing: 0.06em;
+      padding: 0.55rem 1rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .announcement-bar span {
+      color: var(--soft-gold);
+      font-weight: 600;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    /* Brand Logo */
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      background-color: var(--espresso);
+      color: var(--soft-gold);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      border: 1.5px solid var(--soft-gold);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--espresso);
+      line-height: 1;
+    }
+
+    .brand-tagline-mini {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--terracotta);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* CSS-Only Mobile Menu Toggle */
+    #nav-toggle {
+      display: none;
+    }
+
+    .hamburger-btn {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 42px;
+      height: 42px;
+      padding: 8px;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--white);
+    }
+
+    .hamburger-btn span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background-color: var(--espresso);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* Navigation Links */
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .nav-links a {
+      font-size: 0.925rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      position: relative;
+      padding: 0.25rem 0;
+      transition: var(--transition);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--terracotta);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--terracotta);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.925rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1.5px solid transparent;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: var(--espresso);
+      color: var(--warm-cream);
+      border-color: var(--espresso);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--terracotta);
+      border-color: var(--terracotta);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-accent {
+      background-color: var(--terracotta);
+      color: var(--white);
+      border-color: var(--terracotta);
+    }
+
+    .btn-accent:hover {
+      background-color: var(--terracotta-hover);
+      border-color: var(--terracotta-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--espresso);
+      border-color: var(--espresso);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--espresso);
+      color: var(--warm-cream);
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding: 4rem 0 5rem;
+      background: linear-gradient(135deg, var(--warm-cream) 0%, var(--cream-dark) 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .motto-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--white);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: var(--espresso);
+      padding: 0.4rem 0.95rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .motto-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--soft-gold);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: var(--espresso);
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      color: var(--muted-text);
+      max-width: 560px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .trust-stat strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--espresso);
+    }
+
+    .trust-stat span {
+      font-size: 0.82rem;
+      color: var(--muted-text);
+    }
+
+    /* Hero Showcase Card */
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-showcase-card {
+      background-color: var(--espresso);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      color: var(--warm-cream);
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      position: relative;
+    }
+
+    .tier-pill {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background-color: rgba(212, 175, 55, 0.18);
+      color: var(--soft-gold);
+      border: 1px solid var(--soft-gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 50px;
+    }
+
+    .hero-bag-stage {
+      background: radial-gradient(circle at center, rgba(200, 109, 81, 0.25) 0%, transparent 70%);
+      padding: 1.5rem 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-card-meta {
+      border-top: 1px solid rgba(250, 247, 242, 0.15);
+      padding-top: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+    }
+
+    .hero-card-meta h3 {
+      color: var(--warm-cream);
+      font-size: 1.45rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-card-meta p {
+      font-size: 0.85rem;
+      color: rgba(250, 247, 242, 0.75);
+    }
+
+    .hero-price {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--soft-gold);
+    }
+
+    /* ==========================================================================
+       5. SECTION HEADERS & AUDIENCE POSITIONING
+       ========================================================================== */
+    .section {
+      padding: 5rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--terracotta);
+      margin-bottom: 0.65rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 3.5vw, 2.85rem);
+      margin-bottom: 0.9rem;
+    }
+
+    .section-header p {
+      color: var(--muted-text);
+      font-size: 1.02rem;
+    }
+
+    /* Standard-Meets-Premium Audience Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .pillar-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--terracotta);
+    }
+
+    .pillar-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.85rem;
+      background-color: var(--cream-dark);
+      color: var(--espresso);
+    }
+
+    .pillar-card.featured-tier {
+      border: 1.5px solid var(--soft-gold);
+      background: linear-gradient(180deg, var(--white) 0%, #FDFBF7 100%);
+    }
+
+    .pillar-card.featured-tier .pillar-tag {
+      background-color: var(--espresso);
+      color: var(--soft-gold);
+    }
+
+    .pillar-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .pillar-card p {
+      font-size: 0.92rem;
+      color: var(--muted-text);
+    }
+
+    /* ==========================================================================
+       6. PRODUCT CATALOG WITH CSS-ONLY CATEGORY FILTER TABS
+       ========================================================================== */
+    .catalog-section {
+      background-color: var(--cream-dark);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* Hide Radio Inputs */
+    .filter-radio {
+      display: none;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .filter-label {
+      padding: 0.65rem 1.3rem;
+      background-color: var(--white);
+      color: var(--espresso);
+      border: 1px solid var(--border-subtle);
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      user-select: none;
+    }
+
+    .filter-label:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+    }
+
+    /* Active Tab Styling via :checked */
+    #cat-all:checked ~ .filter-tabs label[for="cat-all"],
+    #cat-everyday:checked ~ .filter-tabs label[for="cat-everyday"],
+    #cat-work:checked ~ .filter-tabs label[for="cat-work"],
+    #cat-travel:checked ~ .filter-tabs label[for="cat-travel"],
+    #cat-custom:checked ~ .filter-tabs label[for="cat-custom"] {
+      background-color: var(--espresso);
+      color: var(--warm-cream);
+      border-color: var(--espresso);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 1.75rem;
+    }
+
+    /* Filtering Logic using CSS Sibling Selectors */
+    #cat-everyday:checked ~ .products-grid .product-card:not([data-category="everyday"]),
+    #cat-work:checked ~ .products-grid .product-card:not([data-category="work"]),
+    #cat-travel:checked ~ .products-grid .product-card:not([data-category="travel"]),
+    #cat-custom:checked ~ .products-grid .product-card:not([data-category="custom"]) {
+      display: none;
+    }
+
+    .product-card {
+      background-color: var(--white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(200, 109, 81, 0.45);
+    }
+
+    .product-illustration {
+      background-color: var(--warm-cream);
+      padding: 1.75rem 1.25rem;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 210px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      background-color: var(--espresso);
+      color: var(--warm-cream);
+    }
+
+    .product-badge.gold {
+      background-color: var(--soft-gold);
+      color: var(--espresso-dark);
+    }
+
+    .product-body {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-cat-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      margin-bottom: 0.25rem;
+    }
+
+    .product-title {
+      font-size: 1.35rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .product-specs {
+      background-color: var(--warm-cream);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      font-size: 0.82rem;
+      color: var(--muted-text);
+      display: grid;
+      gap: 0.3rem;
+    }
+
+    .product-specs strong {
+      color: var(--espresso);
+    }
+
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.2rem;
+      margin-top: auto;
+    }
+
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .swatch-label {
+      font-size: 0.78rem;
+      color: var(--muted-text);
+      margin-right: 0.25rem;
+    }
+
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--white);
+      box-shadow: 0 0 0 1px rgba(59, 40, 32, 0.25);
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .price {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+
+    .price small {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted-text);
+    }
+
+    .btn-sm {
+      padding: 0.5rem 1rem;
+      font-size: 0.84rem;
+    }
+
+    /* ==========================================================================
+       7. BRAND VISION & CRAFTSMANSHIP SECTION
+       ========================================================================== */
+    .vision-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .vision-panel {
+      background-color: var(--espresso);
+      color: var(--warm-cream);
+      border-radius: var(--radius-lg);
+      padding: 2.75rem;
+      position: relative;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: var(--shadow-md);
+    }
+
+    .vision-quote {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-style: italic;
+      line-height: 1.35;
+      color: var(--warm-cream);
+      margin-bottom: 1.5rem;
+    }
+
+    .vision-quote span {
+      color: var(--soft-gold);
+    }
+
+    .brand-pillars-list {
+      display: grid;
+      gap: 1rem;
+      border-top: 1px solid rgba(250, 247, 242, 0.15);
+      padding-top: 1.5rem;
+    }
+
+    .brand-pillar-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+    }
+
+    .brand-pillar-item strong {
+      color: var(--soft-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+    }
+
+    .craft-features {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .craft-item {
+      display: flex;
+      gap: 1.15rem;
+      align-items: flex-start;
+    }
+
+    .craft-icon {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background-color: var(--white);
+      border: 1px solid var(--border-subtle);
+      color: var(--terracotta);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .craft-item h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .craft-item p {
+      font-size: 0.92rem;
+      color: var(--muted-text);
+    }
+
+    /* ==========================================================================
+       8. CUSTOM & BULK ORDER INQUIRY SECTION
+       ========================================================================== */
+    .inquiry-section {
+      background-color: var(--cream-dark);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .inquiry-box {
+      background-color: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      overflow: hidden;
+    }
+
+    .inquiry-info {
+      background-color: var(--espresso);
+      color: var(--warm-cream);
+      padding: 2.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .inquiry-info h2 {
+      color: var(--warm-cream);
+      font-size: 2.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .inquiry-info p {
+      color: rgba(250, 247, 242, 0.8);
+      font-size: 0.95rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .inquiry-perks {
+      display: grid;
+      gap: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .inquiry-perks li {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+    }
+
+    .check-gold {
+      color: var(--soft-gold);
+      font-weight: 700;
+    }
+
+    .direct-contact-card {
+      background-color: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      font-size: 0.85rem;
+    }
+
+    .direct-contact-card strong {
+      display: block;
+      color: var(--soft-gold);
+      margin-bottom: 0.25rem;
+    }
+
+    .inquiry-form {
+      padding: 2.75rem;
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--espresso);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(59, 40, 32, 0.22);
+      background-color: var(--warm-cream);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      color: var(--charcoal);
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--terracotta);
+      background-color: var(--white);
+      box-shadow: 0 0 0 3px rgba(200, 109, 81, 0.15);
+    }
+
+    /* ==========================================================================
+       9. RESPONSIVE FOOTER & CARE GUIDE
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--espresso-dark);
+      color: rgba(250, 247, 242, 0.8);
+      padding: 4.5rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(250, 247, 242, 0.12);
+    }
+
+    .footer-brand .brand-name {
+      color: var(--warm-cream);
+    }
+
+    .footer-brand p {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      max-width: 300px;
+    }
+
+    .footer-col h4 {
+      color: var(--soft-gold);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 1.15rem;
+    }
+
+    .footer-col ul {
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-col a:hover {
+      color: var(--terracotta);
+    }
+
+    .care-note {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      background-color: rgba(255, 255, 255, 0.05);
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--terracotta);
+    }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: rgba(250, 247, 242, 0.6);
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+       ========================================================================== */
+    @media (max-width: 992px) {
+      .hero-grid,
+      .vision-grid,
+      .inquiry-box {
+        grid-template-columns: 1fr;
+      }
+
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger-btn {
+        display: flex;
+      }
+
+      .nav-menu {
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background-color: var(--warm-cream);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.5rem;
+        gap: 1.25rem;
+        border-bottom: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-md);
+        display: none;
+      }
+
+      #nav-toggle:checked ~ .nav-menu {
+        display: flex;
+      }
+
+      /* Hamburger Animation to X */
+      #nav-toggle:checked ~ .hamburger-btn span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+      #nav-toggle:checked ~ .hamburger-btn span:nth-child(2) {
+        opacity: 0;
+      }
+      #nav-toggle:checked ~ .hamburger-btn span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      .nav-links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .nav-links a {
+        font-size: 1.05rem;
+        width: 100%;
+        padding: 0.4rem 0;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 2.75rem 0 3.5rem;
+      }
+
+      .section {
+        padding: 3.75rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Brand Announcement Bar -->
+  <div class="announcement-bar">
+    <span>STYLE IN EVERY STITCH</span> &mdash; Complimentary Monogramming on Signature Leather Pieces &amp; Custom Bulk Orders Available
+  </div>
+
+  <!-- Sticky Responsive Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#" class="brand-logo" aria-label="ALICE BAG Home">
+        <div class="brand-mark">A</div>
+        <div class="brand-text">
+          <span class="brand-name">ALICE BAG</span>
+          <span class="brand-tagline-mini">Artisan &amp; Everyday Carry</span>
+        </div>
+      </a>
+
+      <!-- CSS-Only Mobile Menu Checkbox -->
+      <input type="checkbox" id="nav-toggle" aria-label="Toggle navigation menu">
+      <label for="nav-toggle" class="hamburger-btn" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav class="nav-menu" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#positioning">Our Collections</a></li>
+          <li><a href="#vision">Craft &amp; Vision</a></li>
+          <li><a href="#care">Bag Care</a></li>
+        </ul>
+        <a href="#custom-order" class="btn btn-primary">Request Custom Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="motto-badge">
+            <span class="motto-dot"></span>
+            Motto: Style in Every Stitch
+          </div>
+          <h1>Carry Confidence. <em>Crafted for Every Journey.</em></h1>
+          <p class="hero-description">
+            From durable everyday work totes to bespoke full-grain leather pieces, <strong>ALICE BAG</strong> blends reliable utility with timeless artisan craftsmanship.
+          </p>
+          <div class="hero-actions">
+            <a href="#collections" class="btn btn-primary">Explore Catalog</a>
+            <a href="#custom-order" class="btn btn-outline">Bulk &amp; Corporate Orders</a>
+          </div>
+          <div class="hero-trust-strip">
+            <div class="trust-stat">
+              <strong>100%</strong>
+              <span>Reinforced Stitching</span>
+            </div>
+            <div class="trust-stat">
+              <strong>48-Hr</strong>
+              <span>Custom Quote Turnaround</span>
+            </div>
+            <div class="trust-stat">
+              <strong>2-Year</strong>
+              <span>Hardware &amp; Seam Warranty</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Signature Highlight Card -->
+        <div class="hero-visual">
+          <div class="hero-showcase-card">
+            <span class="tier-pill">Signature Series</span>
+            <div class="hero-bag-stage">
+              <!-- Inline SVG Luxury Structured Tote -->
+              <svg width="240" height="220" viewBox="0 0 240 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Alice Heritage Structured Tote Illustration">
+                <!-- Back Handle -->
+                <path d="M84 74V46C84 28 156 28 156 46V74" stroke="#8C523E" stroke-width="7" stroke-linecap="round"/>
+                <!-- Main Bag Body -->
+                <path d="M46 74H194L206 184C207.2 194.5 199 204 188.4 204H51.6C41 204 32.8 194.5 34 184L46 74Z" fill="#C86D51" stroke="#FAF7F2" stroke-width="2.5"/>
+                <!-- Side Gusset Shading -->
+                <path d="M46 74L34 184C32.8 194.5 41 204 51.6 204H64L56 74H46Z" fill="#A9553B"/>
+                <path d="M194 74L206 184C207.2 194.5 199 204 188.4 204H176L184 74H194Z" fill="#A9553B"/>
+                <!-- Top Collar Band -->
+                <rect x="44" y="72" width="152" height="18" rx="4" fill="#3B2820" stroke="#D4AF37" stroke-width="1.5"/>
+                <!-- Gold Clasp & Center Strap -->
+                <rect x="112" y="72" width="16" height="44" rx="4" fill="#3B2820" stroke="#D4AF37" stroke-width="1.5"/>
+                <circle cx="120" cy="104" r="5" fill="#D4AF37"/>
+                <!-- Front Handle -->
+                <path d="M80 78V48C80 26 160 26 160 48V78" stroke="#D4AF37" stroke-width="6" stroke-linecap="round"/>
+                <!-- Subtle Stitch Lines -->
+                <line x1="62" y1="98" x2="54" y2="194" stroke="#FAF7F2" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <line x1="178" y1="98" x2="186" y2="194" stroke="#FAF7F2" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4"/>
+              </svg>
+            </div>
+            <div class="hero-card-meta">
+              <div>
+                <h3>The Alice Heritage Tote</h3>
+                <p>Full-Grain Terracotta Leather &bull; Fits 15&quot; Laptop</p>
+              </div>
+              <div class="hero-price">$145</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Balanced Standard-meets-Premium Positioning Section -->
+    <section id="positioning" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Built For Every Lifestyle</span>
+          <h2>Everyday Reliability Meets Artisan Luxury</h2>
+          <p>Whether you need a rugged daily commuter bag, custom corporate gifting, or an heirloom leather piece, ALICE BAG bridges accessible value and refined finishing.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <span class="pillar-tag">Standard Core</span>
+            <h3>Everyday &amp; Work Utility</h3>
+            <p>Weather-resistant waxed canvas and structured vegan leather built for commuters, students, and busy professionals who demand practical pockets and fair pricing.</p>
+          </div>
+          <div class="pillar-card featured-tier">
+            <span class="pillar-tag">Premium Artisan</span>
+            <h3>The Signature Leather Line</h3>
+            <p>Hand-selected hides, solid brass hardware, suede linings, and optional gold-foil monogramming crafted for executives and timeless wardrobe investment.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-tag">Bespoke &amp; Wholesale</span>
+            <h3>Custom &amp; Corporate Manufacturing</h3>
+            <p>Tailored branding, custom colorways, and bulk production runs for conferences, hospitality brands, schools, and retail partners.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Showcase & CSS-Only Interactive Category Filter -->
+    <section id="collections" class="section catalog-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Curated Catalog</span>
+          <h2>Explore ALICE BAG Collections</h2>
+          <p>Filter by category to inspect dimensions, materials, and signature colorways.</p>
+        </div>
+
+        <!-- CSS-Only Radio Filter Controls -->
+        <input type="radio" name="bag-category" id="cat-all" class="filter-radio" checked>
+        <input type="radio" name="bag-category" id="cat-everyday" class="filter-radio">
+        <input type="radio" name="bag-category" id="cat-work" class="filter-radio">
+        <input type="radio" name="bag-category" id="cat-travel" class="filter-radio">
+        <input type="radio" name="bag-category" id="cat-custom" class="filter-radio">
+
+        <div class="filter-tabs" role="tablist" aria-label="Product Categories">
+          <label for="cat-all" class="filter-label">All Bags (6)</label>
+          <label for="cat-everyday" class="filter-label">Everyday &amp; Fashion</label>
+          <label for="cat-work" class="filter-label">Work &amp; Tech</label>
+          <label for="cat-travel" class="filter-label">Travel &amp; Utility</label>
+          <label for="cat-custom" class="filter-label">Custom &amp; Bulk</label>
+        </div>
+
+        <div class="products-grid">
+          <!-- Product 1: Everyday & Fashion -->
+          <article class="product-card" data-category="everyday">
+            <div class="product-illustration">
+              <span class="product-badge gold">Premium Line</span>
+              <svg width="160" height="150" viewBox="0 0 160 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Clara Saddle Crossbody">
+                <path d="M42 62C42 26 118 26 118 62" stroke="#3B2820" stroke-width="4" stroke-dasharray="3 2"/>
+                <rect x="30" y="56" width="100" height="74" rx="22" fill="#3B2820"/>
+                <path d="M30 68C30 58 38 56 48 56H112C122 56 130 58 130 68V86C130 98 108 106 80 106C52 106 30 98 30 86V68Z" fill="#52382D" stroke="#D4AF37" stroke-width="1.5"/>
+                <rect x="73" y="96" width="14" height="18" rx="4" fill="#D4AF37"/>
+              </svg>
+            </div>
+            <div class="product-body">
+              <span class="product-cat-label">Everyday &amp; Fashion</span>
+              <h3 class="product-title">Clara Saddle Crossbody</h3>
+              <div class="product-specs">
+                <div><strong>Dimensions:</strong> 24 &times; 8 &times; 19 cm</div>
+                <div><strong>Material:</strong> Pebbled Espresso Leather</div>
+                <div><strong>Details:</strong> Adjustable strap, 3 interior card slots</div>
+              </div>
+              <div class="swatch-row">
+                <div class="swatches">
+                  <span class="swatch-label">Colors:</span>
+                  <span class="swatch" style="background:#3B2820;" title="Espresso"></span>
+                  <span class="swatch" style="background:#C86D51;" title="Terracotta"></span>
+                  <span class="swatch" style="background:#FAF7F2;" title="Cream"></span>
+                </div>
+              </div>
+              <div class="product-footer">
+                <div class="price">$95</div>
+                <a href="#custom-order" class="btn btn-outline btn-sm">Order / Inquire</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 2: Work & Tech -->
+          <article class="product-card" data-category="work">
+            <div class="product-illustration">
+              <span class="product-badge">Bestseller</span>
+              <svg width="170" height="150" viewBox="0 0 170 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Meridian 16 Laptop Briefcase">
+                <path d="M62 46V34C62 28 108 28 108 34V46" stroke="#3B2820" stroke-width="5" stroke-linecap="round"/>
+                <rect x="22" y="46" width="126" height="84" rx="12" fill="#222222"/>
+                <rect x="22" y="46" width="126" height="34" rx="10" fill="#3B2820" stroke="#D4AF37" stroke-width="1.2"/>
+                <rect x="52" y="46" width="10" height="84" fill="#C86D51"/>
+                <rect x="108" y="46" width="10" height="84" fill="#C86D51"/>
+                <rect x="78" y="74" width="14" height="12" rx="3" fill="#D4AF37"/>
+              </svg>
+            </div>
+            <div class="product-body">
+              <span class="product-cat-label">Work &amp; Tech</span>
+              <h3 class="product-title">Meridian 16&quot; Briefcase</h3>
+              <div class="product-specs">
+                <div><strong>Dimensions:</strong> 40 &times; 10 &times; 29 cm</div>
+                <div><strong>Material:</strong> Water-Resistant Canvas &amp; Leather Trim</div>
+                <div><strong>Details:</strong> Padded 16&quot; laptop sleeve + luggage strap</div>
+              </div>
+              <div class="swatch-row">
+                <div class="swatches">
+                  <span class="swatch-label">Colors:</span>
+                  <span class="swatch" style="background:#222222;" title="Charcoal"></span>
+                  <span class="swatch" style="background:#3B2820;" title="Espresso"></span>
+                </div>
+              </div>
+              <div class="product-footer">
+                <div class="price">$118</div>
+                <a href="#custom-order" class="btn btn-outline btn-sm">Order / Inquire</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 3: Travel & Utility -->
+          <article class="product-card" data-category="travel">
+            <div class="product-illustration">
+              <span class="product-badge">Heavy Duty</span>
+              <svg width="180" height="150" viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Nomad Weekender Duffel">
+                <path d="M56 54C56 24 124 24 124 54" stroke="#3B2820" stroke-width="5" stroke-linecap="round"/>
+                <rect x="18" y="54" width="144" height="72" rx="26" fill="#C86D51"/>
+                <rect x="52" y="54" width="12" height="72" fill="#3B2820"/>
+                <rect x="116" y="54" width="12" height="72" fill="#3B2820"/>
+                <line x1="30" y1="68" x2="150" y2="68" stroke="#FAF7F2" stroke-width="2" stroke-dasharray="5 3"/>
+                <circle cx="90" cy="68" r="5" fill="#D4AF37"/>
+              </svg>
+            </div>
+            <div class="product-body">
+              <span class="product-cat-label">Travel &amp; Utility</span>
+              <h3 class="product-title">Nomad Weekender Duffel</h3>
+              <div class="product-specs">
+                <div><strong>Dimensions:</strong> 52 &times; 24 &times; 28 cm (35L)</div>
+                <div><strong>Material:</strong> 18oz Waxed Cotton Canvas &amp; Brass</div>
+                <div><strong>Details:</strong> Dedicated shoe compartment, cabin-approved</div>
+              </div>
+              <div class="swatch-row">
+                <div class="swatches">
+                  <span class="swatch-label">Colors:</span>
+                  <span class="swatch" style="background:#C86D51;" title="Terracotta"></span>
+                  <span class="swatch" style="background:#3B2820;" title="Espresso"></span>
+                  <span class="swatch" style="background:#5C524D;" title="Sandstone"></span>
+                </div>
+              </div>
+              <div class="product-footer">
+                <div class="price">$135</div>
+                <a href="#custom-order" class="btn btn-outline btn-sm">Order / Inquire</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 4: Everyday & Fashion -->
+          <article class="product-card" data-category="everyday">
+            <div class="product-illustration">
+              <span class="product-badge">Everyday Standard</span>
+              <svg width="160" height="150" viewBox="0 0 160 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Sienna Everyday Shopper">
+                <path d="M56 54V26C56 18 104 18 104 26V54" stroke="#C86D51" stroke-width="5" stroke-linecap="round"/>
+                <path d="M36 52H124L118 132H42L36 52Z" fill="#FAF7F2" stroke="#3B2820" stroke-width="2.5"/>
+                <rect x="38" y="106" width="84" height="26" fill="#3B2820"/>
+                <text x="80" y="84" text-anchor="middle" fill="#3B2820" font-family="serif" font-size="11" font-weight="bold" letter-spacing="2">ALICE</text>
+              </svg>
+            </div>
+            <div class="product-body">
+              <span class="product-cat-label">Everyday &amp; Fashion</span>
+              <h3 class="product-title">Sienna Market &amp; City Tote</h3>
+              <div class="product-specs">
+                <div><strong>Dimensions:</strong> 38 &times; 14 &times; 34 cm</div>
+                <div><strong>Material:</strong> Heavyweight Organic Duck Canvas</div>
+                <div><strong>Details:</strong> Reinforced leather base, magnetic snap</div>
+              </div>
+              <div class="swatch-row">
+                <div class="swatches">
+                  <span class="swatch-label">Colors:</span>
+                  <span class="swatch" style="background:#FAF7F2;" title="Natural Cream"></span>
+                  <span class="swatch" style="background:#3B2820;" title="Espresso"></span>
+                </div>
+              </div>
+              <div class="product-footer">
+                <div class="price">$58</div>
+                <a href="#custom-order" class="btn btn-outline btn-sm">Order / Inquire</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 5: Work & Tech -->
+          <article class="product-card" data-category="work">
+            <div class="product-illustration">
+              <span class="product-badge gold">Commuter Pro</span>
+              <svg width="160" height="150" viewBox="0 0 160 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Vanguard Rolltop Backpack">
+                <path d="M66 30C66 20 94 20 94 30" stroke="#3B2820" stroke-width="4" stroke-linecap="round"/>
+                <rect x="44" y="30" width="72" height="102" rx="18" fill="#3B2820"/>
+                <rect x="44" y="30" width="72" height="22" rx="8" fill="#C86D51"/>
+                <rect x="54" y="84" width="52" height="36" rx="8" fill="#291B15" stroke="#D4AF37" stroke-width="1"/>
+                <rect x="76" y="46" width="8" height="34" rx="3" fill="#D4AF37"/>
+              </svg>
+            </div>
+            <div class="product-body">
+              <span class="product-cat-label">Work &amp; Tech</span>
+              <h3 class="product-title">Vanguard Urban Backpack</h3>
+              <div class="product-specs">
+                <div><strong>Dimensions:</strong> 30 &times; 15 &times; 44 cm (22L)</div>
+                <div><strong>Material:</strong> Matte Vegan Leather &amp; Nylon</div>
+                <div><strong>Details:</strong> Ergonomic back padding, hidden anti-theft zip</div>
+              </div>
+              <div class="swatch-row">
+                <div class="swatches">
+                  <span class="swatch-label">Colors:</span>
+                  <span class="swatch" style="background:#3B2820;" title="Espresso"></span>
+                  <span class="swatch" style="background:#222222;" title="Charcoal"></span>
+                </div>
+              </div>
+              <div class="product-footer">
+                <div class="price">$110</div>
+                <a href="#custom-order" class="btn btn-outline btn-sm">Order / Inquire</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 6: Custom & Bulk -->
+          <article class="product-card" data-category="custom">
+            <div class="product-illustration">
+              <span class="product-badge gold">MOQ 25 Units</span>
+              <svg width="170" height="150" viewBox="0 0 170 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Corporate & Event Custom Suite">
+                <rect x="26" y="48" width="74" height="80" rx="10" fill="#3B2820" stroke="#D4AF37" stroke-width="1.5"/>
+                <path d="M46 48V34C46 26 80 26 80 34V48" stroke="#D4AF37" stroke-width="4"/>
+                <rect x="76" y="68" width="68" height="60" rx="10" fill="#C86D51" stroke="#FAF7F2" stroke-width="1.5"/>
+                <circle cx="110" cy="98" r="12" stroke="#D4AF37" stroke-width="2" stroke-dasharray="3 2"/>
+              </svg>
+            </div>
+            <div class="product-body">
+              <span class="product-cat-label">Custom &amp; Bulk Orders</span>
+              <h3 class="product-title">Corporate &amp; Event Suite</h3>
+              <div class="product-specs">
+                <div><strong>Customization:</strong> Embossed Logo, Embroidery, Custom Lining</div>
+                <div><strong>Materials:</strong> Leather, Canvas, Jute, or Neoprene</div>
+                <div><strong>Lead Time:</strong> 10&ndash;18 Business Days</div>
+              </div>
+              <div class="swatch-row">
+                <div class="swatches">
+                  <span class="swatch-label">Pantone Matched Swatches Available</span>
+                </div>
+              </div>
+              <div class="product-footer">
+                <div class="price">$24 <small>/ unit+</small></div>
+                <a href="#custom-order" class="btn btn-accent btn-sm">Get Bulk Quote</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Vision, Motto & Craftsmanship Section -->
+    <section id="vision" class="section">
+      <div class="container vision-grid">
+        <div class="vision-panel">
+          <span class="section-eyebrow" style="color: var(--soft-gold);">Our Vision &amp; Identity</span>
+          <blockquote class="vision-quote">
+            &ldquo;To become a leading, trusted bag-making brand recognized for <span>durable craftsmanship</span>, functional design, and timeless everyday elegance.&rdquo;
+          </blockquote>
+          <div class="brand-pillars-list">
+            <div class="brand-pillar-item">
+              <strong>Brand Name</strong>
+              <span>ALICE BAG</span>
+            </div>
+            <div class="brand-pillar-item">
+              <strong>Slogan</strong>
+              <span>Carry Confidence. Crafted for Every Journey.</span>
+            </div>
+            <div class="brand-pillar-item">
+              <strong>Motto</strong>
+              <span>Style in Every Stitch.</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="section-eyebrow">Why ALICE BAG</span>
+          <h2 style="font-size: 2.35rem; margin-bottom: 1.5rem;">Engineered for Daily Use, Finished Like Heirloom Art</h2>
+          <div class="craft-features">
+            <div class="craft-item">
+              <div class="craft-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+              </div>
+              <div>
+                <h3>High-Tensile Bonded Stitching</h3>
+                <p>Every stress point—from handle anchors to base corners—is double-stitched with weather-treated bonded nylon thread so seams never unravel under heavy loads.</p>
+              </div>
+            </div>
+
+            <div class="craft-item">
+              <div class="craft-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Thoughtful Interior Architecture</h3>
+                <p>Dedicated padded laptop dividers, key leashes, and spill-resistant linings keep your essentials organized without adding unnecessary bulk.</p>
+              </div>
+            </div>
+
+            <div class="craft-item">
+              <div class="craft-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Solid Brass &amp; Smooth YKK Zippers</h3>
+                <p>We test every zipper and clasp for thousands of cycles, pairing brushed gold hardware with rich Espresso and Terracotta finishes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom, Retail & Bulk Order Inquiry Section -->
+    <section id="custom-order" class="section inquiry-section">
+      <div class="container">
+        <div class="inquiry-box">
+          <div class="inquiry-info">
+            <div>
+              <span class="section-eyebrow" style="color: var(--soft-gold);">Direct Studio Desk</span>
+              <h2>Order a Bag or Request a Bulk Quote</h2>
+              <p>Looking to purchase a signature piece, add custom monogramming, or manufacture branded bags for your company or event? Tell us what you need.</p>
+              <ul class="inquiry-perks">
+                <li><span class="check-gold">&#10003;</span> Single retail orders &amp; bespoke personalization</li>
+                <li><span class="check-gold">&#10003;</span> Tiered wholesale pricing starting at 25 units</li>
+                <li><span class="check-gold">&#10003;</span> Custom logo embossing, woven labels &amp; gift boxes</li>
+                <li><span class="check-gold">&#10003;</span> Nationwide &amp; international tracked delivery</li>
+              </ul>
+            </div>
+
+            <div class="direct-contact-card">
+              <strong>Need Immediate Assistance?</strong>
+              Studio Hours: Mon &ndash; Sat, 9:00 AM &ndash; 6:00 PM<br>
+              Email: orders@alicebag.com &bull; WhatsApp Desk: +234 (0) 800-ALICE-BAG
+            </div>
+          </div>
+
+          <form class="inquiry-form" action="#custom-order" method="post">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="full-name">Full Name *</label>
+                <input type="text" id="full-name" name="full-name" placeholder="e.g., Amara Okafor" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="you@company.com" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="order-type">Order Type</label>
+                <select id="order-type" name="order-type">
+                  <option value="single">Single Bag / Personal Order</option>
+                  <option value="monogram">Signature Bag + Custom Monogram</option>
+                  <option value="corporate">Corporate / Event Bulk Order (25+)</option>
+                  <option value="wholesale">Retail Stockist / Wholesale</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="bag-style">Preferred Bag Style</label>
+                <select id="bag-style" name="bag-style">
+                  <option value="heritage-tote">The Alice Heritage Tote ($145)</option>
+                  <option value="clara-crossbody">Clara Saddle Crossbody ($95)</option>
+                  <option value="meridian-briefcase">Meridian 16" Briefcase ($118)</option>
+                  <option value="nomad-duffel">Nomad Weekender Duffel ($135)</option>
+                  <option value="sienna-tote">Sienna Market &amp; City Tote ($58)</option>
+                  <option value="vanguard-backpack">Vanguard Urban Backpack ($110)</option>
+                  <option value="custom-design">Custom Design / Spec Sheet</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="details">Color Preference, Quantity &amp; Customization Notes</label>
+              <textarea id="details" name="details" rows="4" placeholder="Share preferred color (Espresso, Terracotta, Cream, Charcoal), monogram initials, or target delivery date..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-accent">Submit Inquiry to ALICE BAG</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Responsive Footer with Care Guide & Site Info -->
+  <footer id="care" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="brand-logo">
+            <div class="brand-mark">A</div>
+            <div class="brand-text">
+              <span class="brand-name">ALICE BAG</span>
+              <span class="brand-tagline-mini">Style in Every Stitch</span>
+            </div>
+          </a>
+          <p>Carry Confidence. Crafted for Every Journey. Thoughtfully engineered bags blending everyday practicality with timeless artisan finishing.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Collections</h4>
+          <ul>
+            <li><a href="#collections">Everyday &amp; Fashion</a></li>
+            <li><a href="#collections">Work &amp; Tech</a></li>
+            <li><a href="#collections">Travel &amp; Utility</a></li>
+            <li><a href="#collections">Custom &amp; Bulk Orders</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#vision">Our Vision &amp; Craft</a></li>
+            <li><a href="#positioning">Standard vs. Signature</a></li>
+            <li><a href="#custom-order">Corporate Gifting</a></li>
+            <li><a href="#custom-order">2-Year Seam Warranty</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Material &amp; Care Guide</h4>
+          <div class="care-note">
+            Wipe leather surfaces gently with a soft, dry cloth and condition every 6 months. Spot-clean waxed canvas with cold water and mild soap; store stuffed in its dust bag away from direct sunlight.
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 ALICE BAG. All rights reserved.</span>
+        <span>Crafted with Deep Espresso, Warm Terracotta &amp; Soft Gold.</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
